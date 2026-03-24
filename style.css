@@ -1,0 +1,391 @@
+/* ======================= */
+/* BASE */
+body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+
+/* MENU */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: black;
+    color: white;
+    flex-wrap: wrap;
+
+    position: sticky; /* faz o header ficar fixo */
+    top: 0;           /* fixa no topo */
+    z-index: 1000;    /* garante que fique acima do conteúdo */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: orange;
+}
+
+/* BANNER */
+.banner {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+    url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.banner h2 {
+    background: rgba(255,255,255,0.6);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+}
+
+/* CARDÁPIO */
+.favoritos {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column; /* vertical */
+    justify-content: space-between;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    transition: 0.3s;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.1rem;
+}
+
+.card p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.preco {
+    display: block;
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* BOTÕES */
+.btn-add,
+.concluir {
+    width: 100%;
+    padding: 10px;
+    background: orange;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add:hover,
+.concluir:hover {
+    background: #ff9800;
+    transform: scale(1.05);
+}
+
+/* BOTÃO TEMA */
+.botao-tema {
+   .botao-tema {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #000;
+    color: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative; /* 👈 ESSA LINHA É A CHAVE */
+}
+}
+
+/* MODAIS */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-cadastro input {
+    padding: 10px;
+    border: 1px solid black;
+}
+
+/* ======================= */
+/* MODO ACESSIBILIDADE */
+.modo-invertido {
+    background-color: #000;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.modo-invertido header {
+    background-color: #111;
+}
+
+.modo-invertido nav a {
+    color: #fff;
+}
+
+.modo-invertido nav a:hover {
+    color: orange;
+}
+
+.modo-invertido .banner {
+    background-color: #111;
+}
+
+.modo-invertido .banner h2 {
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.modo-invertido .card {
+    background-color: #222;
+    color: #fff;
+}
+
+.modo-invertido .card p,
+.modo-invertido .card span {
+    color: #fff;
+}
+
+.modo-invertido .modal-content {
+    background-color: #222;
+    color: #fff;
+}
+
+.modo-invertido .btn-add,
+.modo-invertido .concluir {
+    background-color: #ff9800;
+    color: #000;
+}
+
+.modo-invertido .botao-tema {
+    background-color: #fff;
+    color: #000;
+}
+#botaoCarrinho {
+    position: fixed;
+    z-index: 999;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+#botaoCarrinho:hover {
+    background: #222;
+}
+
+#contadorCarrinho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-remove {
+    width: 100%;
+    padding: 10px;
+    background: crimson;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    color: white;
+    transition: 0.2s;
+}
+
+.btn-remove:hover {
+    background: #b30000;
+    transform: scale(1.05);
+}
+
+.botoes-flutuantes {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    z-index: 999;
+}
+
+.botao-tema {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #000;
+    color: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.botao-tema:hover {
+    background: #222;
+    transform: scale(1.1);
+}
+
+#contadorCarrinho {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    padding: 2px 6px;
+}
+
+.modo-invertido .botao-tema {
+    background: #fff;
+    color: #000;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .banner h2 {
+        font-size: 1.2rem;
+        padding: 8px;
+    }
+
+    .favoritos {
+        padding: 20px 10px;
+    }
+
+    .card h3 {
+        font-size: 1rem;
+    }
+
+    .btn-add, .concluir {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
